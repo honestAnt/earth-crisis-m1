@@ -78,7 +78,7 @@
   ],
   "githubSanitizedRelease": {
     "task": "脱敏项目代码并发布到指定 GitHub 仓库",
-    "status": "prepared",
+    "status": "completed",
     "steps": [
       {
         "name": "盘点模型素材、隐私数据和目标仓库历史",
@@ -96,8 +96,8 @@
       },
       {
         "name": "提交脱敏快照并推送到 GitHub",
-        "status": "pending",
-        "detail": "目标 main 当前含一个初始化提交；公开快照已完成，等待授权替换 main 历史后推送。"
+        "status": "verified",
+        "detail": "脱敏快照已提交并推送到 GitHub codex/sanitized-release 分支。目标 main 的原始单提交历史尚未改写。"
       }
     ],
     "findings": [
@@ -105,9 +105,13 @@
       "源仓库包含 Blender/GLB 核心模型；发布快照需移除原模型并重写历史。"
     ],
     "verification": [
-      "npm test：生产构建及 62 项 Playwright 测试全部通过。",
-      "GLB 资源结构专项测试通过，已验证代理模型可被 Three.js 加载。",
-      "公开树不含 .blend 建模工程、建模脚本及原始 GLB 网格/纹理。"
+      "npm test：生产构建及无头 Playwright 全量 62 项通过。",
+      "代理 GLB 结构与场景加载测试通过。",
+      "公开快照不含 Blender 工程、建模脚本、原始 GLB 几何/纹理或原提交历史；扫描未发现个人邮箱/本地路径/UUID。",
+      "GitHub 分支 codex/sanitized-release 已发布。"
+    ],
+    "notes": [
+      "目标 main 仍只有 LICENSE 初始化提交；为避免未经确认地改写该分支历史，脱敏版本发布在独立分支。"
     ]
   }
 }
