@@ -97,7 +97,7 @@
       {
         "name": "提交脱敏快照并推送到 GitHub",
         "status": "verified",
-        "detail": "脱敏快照已提交并推送到 GitHub codex/sanitized-release 分支。目标 main 的原始单提交历史尚未改写。"
+        "detail": "脱敏快照已提交并推送到 GitHub codex/sanitized-release 和 main；main 已替换原 LICENSE 初始化提交。"
       }
     ],
     "findings": [
@@ -111,7 +111,7 @@
       "GitHub 分支 codex/sanitized-release 已发布。"
     ],
     "notes": [
-      "目标 main 仍只有 LICENSE 初始化提交；为避免未经确认地改写该分支历史，脱敏版本发布在独立分支。"
+      "远端 main 历史已重写为干净的脱敏快照；LICENSE 文本已保留，原提交作者邮箱未进入新历史。"
     ]
   }
 }
