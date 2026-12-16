@@ -1,0 +1,113 @@
+{
+  "lanTeamChat": {
+    "task": "局域网组队关系与对局消息",
+    "status": "completed",
+    "steps": [
+      {
+        "name": "大厅选同队或敌对，两人同队可对战电脑，验证权限、准备、开局与再战",
+        "status": "verified"
+      },
+      {
+        "name": "全场和队伍消息，验证服务端分发、键鼠和横屏触控输入隔离",
+        "status": "verified"
+      },
+      {
+        "name": "更新说明、生产构建与无头 Playwright 全量回归",
+        "status": "verified"
+      }
+    ],
+    "verification": [
+      "生产构建与 6 项局域网专项测试通过，包括电脑占领与争夺、满员换队、桌面与模拟手机选队。",
+      "扩展后的 6 项专项测试通过，覆盖四连接消息隔离、身份校验、限频、桌面与模拟横屏手机互发消息、输入隔离、再战清空与聊天布局。",
+      "npm test 生产构建与全量 62 项测试通过（3.9 分钟）。额外验证 540 种选队请求与开局、重置流程，检查示例截图和 README 文档链接。"
+    ]
+  },
+  "task": "飞行曳光与音效、角色姿态与攀爬、海洋行动及海陆空驾驶",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "接入动态曳光与分层音效，验证战斗反馈",
+      "status": "verified"
+    },
+    {
+      "name": "单人姿态、碰撞与可攀爬物，验证移动和触控",
+      "status": "verified"
+    },
+    {
+      "name": "第七项海洋行动及汽车、卡车、飞机、轮船，验证驾驶、探索与撤离",
+      "status": "verified"
+    },
+    {
+      "name": "说明文档、生产构建、无头 Playwright 全量回归、提交推送",
+      "status": "verified"
+    }
+  ],
+  "verification": [
+    "生产构建与战斗、装备、曳光测试 11 项通过。",
+    "构建与姿态、梯子、扩展区、触屏测试 17 项通过，包含低顶起身限制与两种高度登顶。",
+    "构建及 10 项专项测试通过，含四类载具转向与停靠、海港全程撤离、飞机起降和模拟触屏操作。",
+    "npm test 构建与全量 60 项测试通过（3.9 分钟）。调低环境风声后重新构建并通过 15 项针对性测试。以无头 Chrome 额外验证基地登梯、卡车行驶、分帧曳光和 12 组室内外连续音效，检查 README 本地链接。"
+  ],
+  "assessment": {
+    "task": "八项科幻场景的开发前评估，范围限方案、工期和预算",
+    "status": "completed",
+    "report": "docs/SCENE-ESTIMATE.md",
+    "implementation": "not_started",
+    "steps": [
+      {
+        "name": "核对可复用的单人玩法、资产和自动测试",
+        "status": "verified"
+      },
+      {
+        "name": "拆分试玩和扩展阶段，核算工作量、排期与风险",
+        "status": "verified"
+      },
+      {
+        "name": "验证预算重算、文档链接和版本范围",
+        "status": "verified"
+      }
+    ],
+    "verification": [
+      "基线 e900ae4 生产构建通过，assets、mobility、ocean、operation、storm 五组无头 Playwright 测试共 23 项通过。",
+      "预算表通过单价、预留、每周人日、工时及无效输入重算检查。导出后与文档逐项核对 11 行工作量、阶段和总计，检查文档链接。"
+    ]
+  },
+  "limitations": [
+    "姿态和攀爬限单人模式。四种载具集中在行动 07，步行限于陆地，飞机采用简化垂直起降。",
+    "曳光表现原有命中路径，声音为实时合成。触控经无头 Chrome 模拟验证。"
+  ],
+  "githubSanitizedRelease": {
+    "task": "脱敏项目代码并发布到指定 GitHub 仓库",
+    "status": "prepared",
+    "steps": [
+      {
+        "name": "盘点模型素材、隐私数据和目标仓库历史",
+        "status": "verified"
+      },
+      {
+        "name": "制作不含原提交历史的脱敏快照及代理模型",
+        "status": "verified",
+        "detail": "公开快照已剔除原始 Blender 项目及建模脚本，三个 GLB 替换为保留节点名的代理模型。"
+      },
+      {
+        "name": "执行构建、测试与隐私扫描",
+        "status": "verified",
+        "detail": "npm test 构建与无头 Playwright 全量 62 项通过；扫描快照文本及提交路径，未发现仓库作者邮箱、个人路径或唯一生成 UUID。"
+      },
+      {
+        "name": "提交脱敏快照并推送到 GitHub",
+        "status": "pending",
+        "detail": "目标 main 当前含一个初始化提交；公开快照已完成，等待授权替换 main 历史后推送。"
+      }
+    ],
+    "findings": [
+      "目标 main 只有一个 LICENSE 初始化提交，但提交作者包含个人邮箱。",
+      "源仓库包含 Blender/GLB 核心模型；发布快照需移除原模型并重写历史。"
+    ],
+    "verification": [
+      "npm test：生产构建及 62 项 Playwright 测试全部通过。",
+      "GLB 资源结构专项测试通过，已验证代理模型可被 Three.js 加载。",
+      "公开树不含 .blend 建模工程、建模脚本及原始 GLB 网格/纹理。"
+    ]
+  }
+}
