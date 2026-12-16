@@ -1,4 +1,5 @@
 # 地球危机 · 最后撤离
+[项目及玩法视频介绍：](https://www.bilibili.com/video/BV1RUUMzHEtg/)
 
 北境基地的第一人称探索游戏。七项单人行动共用本地物资仓库，另有独立的 2–4 人局域网模式「信标争夺」。游戏使用 React、Three.js、Rapier 和 Web Audio，可用键鼠或横屏触控操作。
 
